@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Doação de Brinquedos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gift"></i> Sistema de Doação de Brinquedos</h1>
+            <p class="subtitle">Sugestões aleatórias de brinquedos para crianças de 2 a 14 anos</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <div class="card">
+                    <h2><i class="fas fa-child"></i> Dados da Criança</h2>
+                    <form id="childForm">
+                        <div class="form-group">
+                            <label for="idade">
+                                <i class="fas fa-birthday-cake"></i> Idade (2-14 anos):
+                            </label>
+                            <input type="number" id="idade" name="idade" min="2" max="14" value="5" required>
+                            <div class="range-container">
+                                <input type="range" id="idadeRange" min="2" max="14" value="5">
+                                <div class="range-labels">
+                                    <span>2</span>
+                                    <span>8</span>
+                                    <span>14</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-venus-mars"></i> Sexo:</label>
+                            <div class="gender-options">
+                                <label class="radio-option">
+                                    <input type="radio" name="sexo" value="feminino" checked>
+                                    <span class="radio-custom"><i class="fas fa-female"></i></span>
+                                    <span>Feminino</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="sexo" value="masculino">
+                                    <span class="radio-custom"><i class="fas fa-male"></i></span>
+                                    <span>Masculino</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="sexo" value="unisex">
+                                    <span class="radio-custom"><i class="fas fa-transgender-alt"></i></span>
+                                    <span>Unisex</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" id="sugerirBtn" class="btn-primary">
+                            <i class="fas fa-magic"></i> Sugerir Brinquedo Aleatório
+                        </button>
+                        <button type="button" id="sugerirListaBtn" class="btn-secondary">
+                            <i class="fas fa-list"></i> Sugerir 3 Brinquedos
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="card">
+                    <h2><i class="fas fa-gamepad"></i> Sugestões de Brinquedos</h2>
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Buscando sugestões...</p>
+                    </div>
+                    <div id="results" class="results-container">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <p>Preencha os dados e clique em "Sugerir Brinquedo" para ver as sugestões</p>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <p><i class="fas fa-database"></i> Total de brinquedos disponíveis: <span id="totalBrinquedos">0</span></p>
+                        <p><i class="fas fa-sync-alt"></i> Sugestões geradas hoje: <span id="sugestoesHoje">0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> Como Funciona</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-random"></i>
+                            <h3>Sugestão Aleatória</h3>
+                            <p>O sistema seleciona brinquedos adequados à idade e preferência da criança</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-filter"></i>
+                            <h3>Filtro Inteligente</h3>
+                            <p>Considera faixa etária, gênero e categorias educacionais</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-heart"></i>
+                            <h3>Projeto Social</h3>
+                            <p>Desenvolvido por alunos de DS para ajudar orfanatos</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Projeto desenvolvido pelos alunos do curso técnico de DS</p>
+            <p class="repo-link">
+                <i class="fab fa-github"></i> 
+                Repositório: <a href="#" id="repoLink">github.com/ds-alunos/doacao-brinquedos</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
